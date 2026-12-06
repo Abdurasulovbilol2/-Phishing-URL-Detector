@@ -1,10 +1,15 @@
 """SQLite persistence for URL scan history."""
 
+import os
 import sqlite3
+import tempfile
 from pathlib import Path
 
 
-DATABASE_PATH = Path(__file__).with_name("scan_history.db")
+if os.environ.get("VERCEL"):
+    DATABASE_PATH = Path(tempfile.gettempdir()) / "scan_history.db"
+else:
+    DATABASE_PATH = Path(__file__).with_name("scan_history.db")
 
 
 def get_connection():

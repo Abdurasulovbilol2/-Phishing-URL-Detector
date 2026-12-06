@@ -1,5 +1,7 @@
 """Flask entry point for the Phishing URL Detector."""
 
+import os
+
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 from database import (
@@ -13,7 +15,7 @@ from detector import URLValidationError, analyse_url
 
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "replace-this-development-key"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "replace-this-development-key")
 
 initialise_database()
 
