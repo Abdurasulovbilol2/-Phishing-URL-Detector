@@ -1,0 +1,19 @@
+{% if recent_scans %}
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>URL</th><th>Score</th><th>Classification</th><th>Date</th></tr></thead>
+        <tbody>
+        {% for scan in recent_scans %}
+            <tr>
+                <td class="url-cell" title="{{ scan.url }}">{{ scan.url }}</td>
+                <td><span class="score-mini score-{{ scan.classification|lower|replace(' ', '-') }}">{{ scan.score }}</span></td>
+                <td><span class="risk-badge {{ scan.classification|lower|replace(' ', '-') }}">{{ scan.classification }}</span></td>
+                <td>{{ scan.scanned_at }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state"><strong>No scans yet</strong><p>Your submitted URLs will appear here.</p></div>
+{% endif %}

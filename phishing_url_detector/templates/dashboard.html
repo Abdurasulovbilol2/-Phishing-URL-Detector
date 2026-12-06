@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Phishing URL Detector{% endblock %}
+{% block content %}
+<section class="shell page-header"><p class="eyebrow">Security overview</p><h1>Dashboard</h1></section>
+
+<section class="shell stat-grid">
+    <article><span>Total URLs scanned</span><strong>{{ stats.total }}</strong></article>
+    <article class="low"><span>Low risk</span><strong>{{ stats.low }}</strong></article>
+    <article class="medium"><span>Medium risk</span><strong>{{ stats.medium }}</strong></article>
+    <article class="high"><span>High risk</span><strong>{{ stats.high }}</strong></article>
+</section>
+
+<section class="shell recent-section">
+    <div class="section-heading"><div><p class="eyebrow">Activity</p><h2>Recent scan history</h2></div><a class="text-link" href="{{ url_for('history') }}">Manage history →</a></div>
+    {% include "_scan_table.html" %}
+</section>
+{% endblock %}

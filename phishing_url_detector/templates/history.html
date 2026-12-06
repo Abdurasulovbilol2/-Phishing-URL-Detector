@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Scan History - Phishing URL Detector{% endblock %}
+{% block content %}
+<section class="shell page-header"><p class="eyebrow">Stored locally</p><h1>Scan history</h1></section>
+
+<section class="shell history-section">
+    {% if scans %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>URL</th><th>Score</th><th>Classification</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for scan in scans %}
+                <tr>
+                    <td class="url-cell" title="{{ scan.url }}">{{ scan.url }}</td>
+                    <td><span class="score-mini score-{{ scan.classification|lower|replace(' ', '-') }}">{{ scan.score }}</span></td>
+                    <td><span class="risk-badge {{ scan.classification|lower|replace(' ', '-') }}">{{ scan.classification }}</span></td>
+                    <td>{{ scan.scanned_at }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_history', scan_id=scan.id) }}" method="post" onsubmit="return confirm('Delete this scan record?')">
+                            <button class="delete-button" type="submit" aria-label="Delete scan">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><strong>No history records</strong><p>Scan a URL to add your first record.</p><a class="text-link" href="{{ url_for('index') }}">Open scanner →</a></div>
+    {% endif %}
+</section>
+{% endblock %}

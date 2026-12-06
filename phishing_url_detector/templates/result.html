@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Scan Result - Phishing URL Detector{% endblock %}
+{% block content %}
+<section class="shell result-page">
+    <a class="text-link back-link" href="{{ url_for('index') }}">← Scan another URL</a>
+
+    <div class="result-grid">
+        <article class="result-main">
+            <p class="eyebrow">Analysis complete</p>
+            <h1>Risk assessment</h1>
+            <div class="submitted-url" title="{{ result.url }}">{{ result.url }}</div>
+
+            <div class="risk-summary">
+                <div class="score-ring {{ result.classification|lower|replace(' ', '-') }}">
+                    <strong>{{ result.score }}</strong><span>/ 100</span>
+                </div>
+                <div>
+                    <span class="risk-badge large {{ result.classification|lower|replace(' ', '-') }}">{{ result.classification }}</span>
+                    <p>{{ result.recommendation }}</p>
+                </div>
+            </div>
+        </article>
+
+        <aside class="details-panel">
+            <h2>Analysis details</h2>
+            <dl>
+                <div><dt>URL length</dt><dd>{{ result.details.url_length }} characters</dd></div>
+                <div><dt>Dots in hostname</dt><dd>{{ result.details.dot_count }}</dd></div>
+                <div><dt>Subdomains</dt><dd>{{ result.details.subdomain_count }}</dd></div>
+                <div><dt>HTTPS</dt><dd>{{ 'Enabled' if result.details.uses_https else 'Not used' }}</dd></div>
+                <div><dt>IP address</dt><dd>{{ 'Detected' if result.details.uses_ip_address else 'Not detected' }}</dd></div>
+                <div><dt>Path length</dt><dd>{{ result.details.path_length }} characters</dd></div>
+            </dl>
+        </aside>
+    </div>
+
+    <section class="indicator-section">
+        <h2>Detected indicators</h2>
+        <ul class="indicator-list">
+            {% for indicator in result.indicators %}<li>{{ indicator }}</li>{% endfor %}
+        </ul>
+    </section>
+</section>
+{% endblock %}
